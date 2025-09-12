@@ -1,6 +1,6 @@
 "use client"
 import { LoginForm } from "@/type";
-import { Button, Form, Input, Message, Spin } from "@arco-design/web-react";
+import { Button, Form, FormInstance, Input, Message, Spin } from "@arco-design/web-react";
 import FormItem from "@arco-design/web-react/es/Form/form-item";
 import { useRef, useState } from "react";
 import useSWRMutation from 'swr/mutation';
@@ -10,10 +10,7 @@ import { PostFetcher } from "@/utils/fetcher";
 
 
 export default function Login() {
-    const formRef = useRef<LoginForm>({
-        userName: "guokai",
-        userPwd: "123456"
-    });
+    const formRef = useRef<FormInstance>(null);
     const [loading, setLoading] = useState(false);
     const { trigger, isMutating } = useSWRMutation(
         '/api/login',
@@ -21,7 +18,7 @@ export default function Login() {
     );
     const [cookies, setCookie] = useCookies(['authToken'])
     const router = useRouter();
-    const handleSubmit = async (values) => {
+    const handleSubmit = async (values:LoginForm) => {
         if (formRef.current) {
             try {
                 await formRef.current.validate();

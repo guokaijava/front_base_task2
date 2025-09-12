@@ -14,14 +14,14 @@ const options = [{ label: "Java", value: "1" }, { label: "Javascript", value: "2
 
 export default function Create() {
     const [loading, setLoading] = useState(false);
-    const formRef = useRef<FormInstance>(undefined)
+    const formRef = useRef<FormInstance>(null)
     const router = useRouter();
     const { trigger, isMutating } = useSWRMutation(
         '/api/articles',
         PostFetcher
     );
     const [cookies] = useCookies(['authToken'])
-    const handleSubmit = async (values) => {
+    const handleSubmit = async (values:ArticleForm) => {
         if (formRef.current) {
             try {
                 await formRef.current.validate();

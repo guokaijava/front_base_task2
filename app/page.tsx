@@ -5,10 +5,11 @@ import Link from "next/link";
 import { PostCard } from "@/components/post-card";
 import useSWR from "swr";
 import { GetFetcher } from "@/utils/fetcher";
-import { useEffect, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
+import { ArticleForm } from "@/type";
 
 
-function itemRender(page, type, originElement) {
+function itemRender(page:number, type:string, originElement:ReactNode) {
   if (type === 'prev') {
     return <a style={{ fontSize: 14, margin: '0 8px' }}>上一页</a>;
   }
@@ -49,7 +50,7 @@ export default function Home() {
       <section>
         <h2 className="text-2xl font-bold mb-6">最新文章</h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {posts?.length > 0 ? posts.map((post) => (
+          {posts?.length > 0 ? posts.map((post:ArticleForm) => (
             <PostCard key={post.id} post={post} />
           )) : null}
         </div>

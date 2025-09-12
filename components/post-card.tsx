@@ -14,13 +14,13 @@ interface PostCardProps {
 export function PostCard({ post }: PostCardProps) {
   const [cookies] = useCookies(['authToken']);
 
-  const HandleDel = async (id) =>{
+  const HandleDel = async (id:string) =>{
 
     await delArticle(id)
     alert("删除成功")
   }
 
-  const renderActions = (post) => {
+  const renderActions = (post:ArticleForm) => {
     const actions: ReactNode[] = []
     if (cookies.authToken?.real_name) { // 有登录用户有新增/编辑 
       actions.push(
@@ -31,7 +31,7 @@ export function PostCard({ post }: PostCardProps) {
         </span>,
       )
       actions.push(
-        <span className='icon-hover' onClick={()=>HandleDel(post.id)}>
+        <span className='icon-hover' onClick={()=>HandleDel(post.id!)}>
           删除
         </span>,
       )
