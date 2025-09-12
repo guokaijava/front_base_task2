@@ -29,11 +29,9 @@ export default function Login() {
                 if (dd.length > 0) {
                     const user = dd[0]
                     setCookie('authToken', user, {
-                        path: '/',
                         maxAge: 3600 // 1小时过期
                     })
-                    router.replace("/")
-                    router.refresh()
+                    location.href="/"
                 } else {
                     alert("用户名或密码不正确")
                 }

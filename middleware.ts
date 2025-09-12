@@ -8,6 +8,7 @@ export async function middleware(request: NextRequest) {
   
   // 2. 获取会话令牌
   const token = JSON.parse(request.cookies.get('authToken')?.value || '{}') as UserInfo
+
   // 3. 调试日志
   console.log('[Middleware] Path:', request.nextUrl.pathname)
   console.log('[Middleware] Session:', token )
