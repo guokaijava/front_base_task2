@@ -9,6 +9,7 @@ import { useCookies } from "react-cookie";
 import useSWRMutation from "swr/mutation";
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link";
+import ReactMarkdown from "react-markdown";
 const Option = Select.Option;
 const options = [{ label: "Java", value: "1" }, { label: "Javascript", value: "2" }];
 
@@ -57,7 +58,8 @@ export default function Create() {
                                 <Input placeholder='请输入标题' />
                             </FormItem>
                             <FormItem label='内容' field='content' rules={[{ required: true, message: '内容不能为空' }]}>
-                                <Input.TextArea placeholder='请输入内容' rows={10} />
+                                {/* <Input.TextArea placeholder='请输入内容' rows={10} /> */}
+                                <MarkdownRenderer content={"# Hi, *Pluto*!"}/>
                             </FormItem>
                             <FormItem label='分类' field='category' rules={[{ required: true, message: '分类必须选择' }]}>
                                 <Select placeholder='请选择分类' >
@@ -77,4 +79,11 @@ export default function Create() {
             </div>
         </Spin>
     </>
+}
+
+const MarkdownRenderer = ({ content }:{content:string}) => {
+    console.log(5555)
+    return <ReactMarkdown>
+        {content}
+    </ReactMarkdown>
 }
