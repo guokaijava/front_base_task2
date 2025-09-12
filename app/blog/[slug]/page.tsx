@@ -1,0 +1,102 @@
+import { Button } from "@arco-design/web-react"
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
+
+export default function Detail({ params }: { params: { slug: string } }) {
+  
+    const post = {
+    id: 2,
+    title: "使用 Tailwind CSS 加速你的开发流程",
+    content: `
+      <p>Tailwind CSS 是一个实用优先的 CSS 框架，它可以帮助你快速构建现代网站，而无需离开你的 HTML。</p>
+      
+      <h2>Tailwind CSS 的优势</h2>
+      <p>Tailwind CSS 提供了一种不同的方法来设计网站：</p>
+      <ul>
+        <li>无需编写自定义 CSS</li>
+        <li>使用预定义的实用类</li>
+        <li>高度可定制</li>
+        <li>响应式设计变得简单</li>
+        <li>暗模式支持</li>
+      </ul>
+      
+      <h2>安装 Tailwind CSS</h2>
+      <p>要在你的项目中安装 Tailwind CSS，你可以使用 npm：</p>
+      <pre><code>npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p</code></pre>
+      
+      <h2>配置 Tailwind CSS</h2>
+      <p>安装后，你需要配置 Tailwind 以扫描你的 HTML 文件中的类：</p>
+      <pre><code>
+      // tailwind.config.js
+      module.exports = {
+        content: [
+          "./pages/**/*.{js,ts,jsx,tsx}",
+          "./components/**/*.{js,ts,jsx,tsx}",
+        ],
+        theme: {
+          extend: {},
+        },
+        plugins: [],
+      }
+      </code></pre>
+      
+      <h2>在你的 CSS 中添加 Tailwind 指令</h2>
+      <p>在你的主 CSS 文件中，添加 Tailwind 指令：</p>
+      <pre><code>
+      @tailwind base;
+      @tailwind components;
+      @tailwind utilities;
+      </code></pre>
+      
+      <h2>使用 Tailwind 类</h2>
+      <p>现在你可以在你的 HTML 中使用 Tailwind 类：</p>
+      <pre><code>
+      &lt;div class="p-6 max-w-sm mx-auto bg-white rounded-xl shadow-md flex items-center space-x-4"&gt;
+        &lt;div&gt;
+          &lt;div class="text-xl font-medium text-black"&gt;Tailwind CSS&lt;/div&gt;
+          &lt;p class="text-gray-500"&gt;使用 Tailwind CSS 加速你的开发流程&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      </code></pre>
+      
+      <h2>结论</h2>
+      <p>Tailwind CSS 是一个强大的工具，可以帮助你更快地构建网站。通过其实用优先的方法，你可以创建独特且响应式的设计，而无需编写自定义 CSS。</p>
+    `,
+    date: "2023-04-15",
+    author: "李华",
+    slug: "speed-up-development-with-tailwind",
+  }
+
+  if (!post) {
+    return (
+      <div className="container mx-auto px-4 py-12 text-center">
+        <h1 className="text-3xl font-bold mb-4">文章未找到</h1>
+        <p className="mb-6">抱歉，我们找不到您请求的文章。</p>
+        <Link href="/">
+          <Button>返回首页</Button>
+        </Link>
+      </div>
+    )
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-foreground mb-6">
+        <ArrowLeft className="mr-2 h-4 w-4" />
+        返回首页
+      </Link>
+
+      <article className="max-w-3xl mx-auto">
+        <header className="mb-8">
+          <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
+          <div className="text-muted-foreground">
+            {post.date} · {post.author}
+          </div>
+        </header>
+
+        <div className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
+      </article>
+    </div>
+  )
+}
