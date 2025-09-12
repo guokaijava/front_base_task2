@@ -1,3 +1,4 @@
+/* eslint-disable react/no-children-prop */
 "use client"
 import { Button } from "@arco-design/web-react"
 import Link from "next/link"
@@ -7,7 +8,7 @@ import rehypeSanitize from 'rehype-sanitize'
 import rehypeRaw from 'rehype-raw'
 import remarkGfm from 'remark-gfm'
 import rehypeExternalLinks from 'rehype-external-links'
-import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism-light'
+import { Light  as SyntaxHighlighter } from 'react-syntax-highlighter';
 import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javascript'
 import typescript from 'react-syntax-highlighter/dist/esm/languages/prism/typescript'
 import html from 'react-syntax-highlighter/dist/esm/languages/prism/markup'
@@ -39,7 +40,9 @@ export default function Detail({ params }: { params: { slug: string } }) {
       </ul>
       <h2>安装 Tailwind CSS</h2>
       <p>要在你的项目中安装 Tailwind CSS，你可以使用 npm：</p>
-      <pre><code>npm install -D tailwindcss postcss autoprefixer
+      <pre>
+      <code className="language-javascript">
+      npm install -D tailwindcss postcss autoprefixer
       npx tailwindcss init -p</code></pre>
       <h2>配置 Tailwind CSS</h2>
       <p>安装后，你需要配置 Tailwind 以扫描你的 HTML 文件中的类：</p>
@@ -134,6 +137,7 @@ const MarkdownRenderer = ({ content }:{content:string}) => {
               codeString={String(children)}
             />
           ) : (
+            // eslint-disable-next-line react/no-children-prop
             <code className="p-1 bg-gray-100 dark:bg-gray-800" children={children} />
           )
         },
@@ -142,7 +146,7 @@ const MarkdownRenderer = ({ content }:{content:string}) => {
         {content}
     </ReactMarkdown>
 }
-const CodeBlock = ({ language, codeString }) => {
+const CodeBlock = ({ language, codeString }:{language:string,codeString:string}) => {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -156,6 +160,7 @@ const CodeBlock = ({ language, codeString }) => {
   }
 
   return (
+    
     <div className="code-block">
       <div className="flex justify-between py-2 px-4 bg-gray-100 dark:bg-gray-800">
         <span>{language}</span>
@@ -166,9 +171,7 @@ const CodeBlock = ({ language, codeString }) => {
       <SyntaxHighlighter
         language={language}
         showLineNumbers
-      >
-        {codeString}
-      </SyntaxHighlighter>
+        children={codeString}/>
     </div>
   )
 }
