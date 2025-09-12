@@ -32,7 +32,8 @@ export default function Login() {
                         path: '/',
                         maxAge: 3600 // 1小时过期
                     })
-                    router.push('/')
+                    router.replace("/")
+                    router.refresh()
                 } else {
                     alert("用户名或密码不正确")
                 }
